@@ -1,0 +1,111 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{geometry}
+
+\begin{document}
+
+\title{Planning with Time and Resources}
+\author{Nhi Tran, Arizona State University}
+\maketitle
+
+\section{Adapted from \textit{Automated Planning}}
+
+These notes are adapted from the \textit{Automated Planning: Theory and Practice}
+textbook by Malik Ghallab, Dana Nau, and Pablo Traverso. Some examples are from
+the book, while others are of my own. These notes cover
+the following chapters from \textit{Part 4: Planning with Time and Resources}: 
+
+\begin{itemize}
+    \item \textit{Chapter 13: Time for Planning}
+    \item \textit{Chapter 14: Temporal Planning}
+    \item \textit{Chapter 15: Planning and Resource Scheduling}
+\end{itemize}
+
+\section{Time for Planning}
+
+\subsection{Temporal References and Relations}
+
+Let's start with a motivating example. You are in a house with a robot and need
+some help around the kitchen. You want the robot to load the dishwasher with a
+plates during some time interval. We can assert the following: \textbf{robot1}
+loads \textbf{plate1} into \textbf{dishwasher} during interval \textit{i}.
+We can analyze this assertion with \textit{temporal planning}, which deals with
+two distinct issues:
+
+\begin{itemize}
+    \item How can we reason about \textit{what change and causality}
+    relations are entailed by actions and events?
+    \item How do we know \textit{when} to deal with \textit{temporal
+    references} (\textit{i.e.,} time periods during which a proposition holds
+    or time points at which a state variable changes its value) of propositions
+    and temporal relations? Temporal references are represented as
+    \textit{instants} (\textit{i.e.,} a variable ranging over the set $\mathbb{R}$
+    of real numbers) or \textit{intervals} (\textit{i.e.,} a pair \emph{(x, y)} of
+    reals, \textit{s.t.} x $\leq$ y).
+\end{itemize}
+
+A planner that reasons about time operates on a \emph{temporal database}, which
+maintains temporal references for every domain proposition that varies in time:
+\emph{when does it hold or when does it change}. The planner asserts relations
+among these temporal references, and the database provides functions
+for querying, updating, and maintaining the consistency of the database.
+
+\subsubsection{Example: Dock-Worker Robots (DWR) Domain}
+
+Consider the following operation: the crane \textbf{crane} loads container
+\textbf{cont} onto a robot \textbf{rob} at location \textbf{loc}.
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/figure13.1.png}
+    \caption{Entering and loading operations.}
+    \label{fig:13.1}
+\end{figure}
+
+\begin{itemize}
+    \item \textbf{rob} enters \textbf{loc} at instant \emph{$t_{1}$} and stops at
+    \textbf{loc} at instant \emph{$t_{2}$}. The interval\emph{$i_{1}$} (or
+    [\emph{$t_{1}$},  \emph{$t_{2}$}]) corresponds to the following:
+    \textbf{rob} \textbf{\emph{entering}} \textbf{loc}. 
+    \item \textbf{crane} starts picking up \textbf{cont} at instant \emph{$t_{3}$} and
+    finishes loading it at instant \emph{$t_{4}$}. The interval\emph{$i_{2}$} (or
+    [\emph{$t_{3}$},  \emph{$t_{4}$}]) corresponds to the following:
+    \textbf{crane} \textbf{\emph{picking up and loading}} \textbf{cont}. 
+    \item \textbf{cont} is loaded onto \textbf{rob} at instant \emph{$t_{5}$}
+    and stops loading at \emph{$t_{6}$}. The interval\emph{$i_{3}$} (or
+    [\emph{$t_{5}$},  \emph{$t_{6}$}]) corresponds to the following:
+    \textbf{cont} \textbf{\emph{loaded on}} \textbf{rob}. 
+\end{itemize} 
+
+If we assume that \textbf{crane} starts picking up \textbf{cont} as soon
+\textbf{rob} enters, we can depict these actions occuring similarly to Figure 1
+with overlapping intervals. We can also have \textbf{rob} entering the same time
+as \textbf{crane} picks up \textbf{cont}, or formally \emph{$t_{3}$ = $t_{1}$}.
+Another possibility would be for \textbf{crane} to finish picking up and loading
+a few seconds after \textbf{rob} stops entering, or formally $\emph{$t_{2}$} <
+\emph{$t_{3}$}$ and $\emph{$t_{3}$} < \emph{$t_{4}$}$.
+
+In this example, our \emph{temporal references} are the set of instants
+\{\emph{$t_{1}$},..., \emph{$t_{6}$}\} and the set of intervals
+\{\emph{$i_{1}$},..., \emph{$i_{3}$}\}  that specify when domain propositions
+are true. \emph{$i_{1}$} and \emph{$i_{2}$} are \emph{activities}, while \emph{$i_{3}$} is
+a \emph{proposition}.
+
+We can represent \emph{temporal relations} as network of binary constraints over
+instants and intervals (Figure 2). Each node represents a temporal reference and
+each directed edge represents a \emph{temporal constraint} (\emph{i.e.,}
+expresses precedence and equality of time points of the relative positions of
+time intervals). Figure 2b shows a \emph{constraint net} that contains the set
+of solutions to all feasible organizations of all the activities that meet the constraints.
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/figure13.2.png}
+    \caption{Networks of constraints over instants (a) and intervals (b).}
+    \label{fig:13.2}
+\end{figure}
+
+\end{document}

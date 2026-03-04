@@ -1,0 +1,5 @@
+{
+  "rewrap.wrappingColumn": 80,
+  "rewrap.formatOnSave.enabled": true,
+  "editor.rulers": [80]
+}
